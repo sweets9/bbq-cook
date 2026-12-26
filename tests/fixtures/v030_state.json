@@ -1,0 +1,155 @@
+{
+ "cook": {
+  "id": 2,
+  "name": "Brisket, low and slow 25 Dec",
+  "source": "manual",
+  "profile": {
+   "id": "brisket_low_slow",
+   "name": "Brisket, low and slow",
+   "pit": {
+    "target": 125,
+    "min": 115,
+    "max": 135,
+    "tolerance": 8
+   },
+   "milestones": {
+    "stall": [
+     65,
+     77
+    ],
+    "wrap": {
+     "temp": [
+      72,
+      77
+     ],
+     "material": "butcher paper",
+     "optional": true,
+     "hint": "Wrap once the bark is set: dark mahogany, does not smear when you touch it."
+    },
+    "probe_tender_from": 90,
+    "done": [
+     93,
+     96
+    ],
+    "pull_max": 98
+   },
+   "rest_min": [
+    60,
+    120
+   ],
+   "notes": "Pit 120-135 C (250-275 F), wrap in butcher paper at about 72-77 C (160-170 F) once the bark is set, pull at 93-96 C (200-205 F) when probe-tender, rest 1-2 h wrapped in a towel in a cooler; whole packer roughly 10-14 h. Sources: Aaron Franklin & Jordan Mackay, 'Franklin Barbecue: A Meat-Smoking Manifesto' (2015) for pit range, paper wrap and probe-tender doneness; Meathead Goldwyn, AmazingRibs.com 'The Stall' article for the evaporative-cooling stall at ~65-75 C. Hours per kg are a planning estimate only; every brisket differs.",
+   "fuel": {
+    "kg": 4.5,
+    "guidance": "Fill the firebox with large lump to the top of the fire ring (roughly 4-5 kg in a 23\"; scale for your model). Big lumps at the bottom, smaller on top. Light one spot in the centre for a slow, clean burn."
+   }
+  },
+  "weight_kg": 4.0,
+  "pieces": 2,
+  "eat_by": 1798209474.7992492,
+  "created_at": 1798159074.7992492
+ },
+ "step": {
+  "id": "cook",
+  "auto": true,
+  "next_label": "Check for doneness",
+  "checklist": [
+   "Don't open the lid unless you're spritzing or wrapping"
+  ],
+  "buttons": [],
+  "title": "Cook",
+  "instruction": "Lid closed, hands off. I'm watching the pit and the meat.",
+  "why": "Expect the stall around 65-77 \u00b0C: the meat can sit there for hours. That's normal; don't chase it with the vents. Wrap in butcher paper at about 72-77 \u00b0C. Wrap once the bark is set: dark mahogany, does not smear when you touch it.",
+  "auto_hint": "Moves on when the meat reaches the doneness check temperature.",
+  "checks": []
+ },
+ "steps": [
+  "prep",
+  "light",
+  "stabilise",
+  "hold",
+  "meat_on",
+  "cook",
+  "probe_tender",
+  "rest",
+  "carve",
+  "done"
+ ],
+ "vents": {
+  "bottom_mm": 14.0,
+  "top_pct": 28.0,
+  "known": true,
+  "last_move_ts": null
+ },
+ "times": {
+  "lit_at": 1798159074.8013535,
+  "meat_on_at": 1798159074.8051348,
+  "wrapped_at": null,
+  "rest_at": null,
+  "finished_at": null
+ },
+ "pit": {
+  "temp": 120.1,
+  "target": 131.0,
+  "tolerance": 8.0,
+  "rate5": null,
+  "rate10": null,
+  "rate15": null,
+  "lid": "closed"
+ },
+ "fuel": {
+  "loaded_kg": 6.0,
+  "added_kg": 0.0,
+  "burned_kg": 0.0,
+  "left_kg": 5.7
+ },
+ "probes": [
+  {
+   "probe": "p1",
+   "role": "grate",
+   "name": "Pit",
+   "temp": 120.1,
+   "raw": 131.0,
+   "age_s": 0,
+   "quality": "ok",
+   "stale": false,
+   "rate_per_h": null,
+   "stall": null
+  },
+  {
+   "probe": "p2",
+   "role": "meat",
+   "name": "Flat",
+   "temp": 40.0,
+   "raw": 40.0,
+   "age_s": 0,
+   "quality": "ok",
+   "stale": false,
+   "rate_per_h": null,
+   "stall": "none"
+  },
+  {
+   "probe": "p3",
+   "role": "meat",
+   "name": "Point",
+   "temp": 44.0,
+   "raw": 44.0,
+   "age_s": 0,
+   "quality": "ok",
+   "stale": false,
+   "rate_per_h": null,
+   "stall": "none"
+  },
+  {
+   "probe": "p4",
+   "role": "unused",
+   "name": "p4",
+   "temp": null,
+   "raw": null,
+   "age_s": null,
+   "quality": "none",
+   "stale": false,
+   "rate_per_h": null,
+   "stall": null
+  }
+ ]
+}

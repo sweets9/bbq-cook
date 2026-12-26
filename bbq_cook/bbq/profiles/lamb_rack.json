@@ -1,0 +1,60 @@
+{
+  "id": "lamb_rack",
+  "group": "Lamb",
+  "name": "Rack of lamb",
+  "summary": "Quick roast, 20-35 minutes.",
+  "meat_kind": "steak",
+  "default_weight_kg": 0.8,
+  "pit": {
+    "target": 200,
+    "min": 180,
+    "max": 220,
+    "tolerance": 12
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      55,
+      60
+    ],
+    "pull_max": 70
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 55
+      },
+      "do": "Indirect, fat side up. Foil over the bone ends."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "55-60 °C is medium rare.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    5,
+    10
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.4,
+    0.6,
+    0.8
+  ],
+  "base_hours": 0.1,
+  "fuel": {
+    "kg": 2.2,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "steak",
+  "hold_min": 20
+}

@@ -1,0 +1,61 @@
+{
+  "id": "pork_tenderloin",
+  "group": "Pork",
+  "name": "Pork tenderloin (fillet)",
+  "summary": "Small, lean and quick: 20-35 minutes.",
+  "meat_kind": "steak",
+  "default_weight_kg": 0.5,
+  "pit": {
+    "target": 190,
+    "min": 170,
+    "max": 210,
+    "tolerance": 12
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      63,
+      66
+    ],
+    "pull_max": 71
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 63
+      },
+      "do": "Close to the coals but not over flames. Turn it once or twice.",
+      "why": "Small and lean, so it's quick: stay with it."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "63 °C in the thickest part, then rest at least 3 minutes.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    5,
+    10
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.6,
+    0.9,
+    1.3
+  ],
+  "base_hours": 0.1,
+  "fuel": {
+    "kg": 2.0,
+    "guidance": ""
+  },
+  "notes": "Pulled at the safe minimum because it is very lean. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "hold_min": 15,
+  "safety": "whole_cut"
+}

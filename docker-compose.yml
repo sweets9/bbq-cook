@@ -1,0 +1,15 @@
+services:
+  bbq-cook:
+    build: .
+    image: bbq-cook:local
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      TZ: Australia/Adelaide
+      # Optional: Home Assistant connection (can also be set on the Settings page).
+      # Put real values in a local .env file (git-ignored), never in this file.
+      HA_URL: ${HA_URL:-}
+      HA_TOKEN: ${HA_TOKEN:-}
+    volumes:
+      - ./data:/data

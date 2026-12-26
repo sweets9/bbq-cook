@@ -1,0 +1,4 @@
+# Home Assistant app (add-on) repository: add this repository's git URL in
+# Settings > Apps > App store > ⋮ > Repositories.
+name: BBQ Cook
+maintainer: sweets9

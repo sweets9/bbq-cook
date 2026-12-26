@@ -1,0 +1,22 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much BBQ Cook writes to the app log.
+  units:
+    name: Default units
+    description: Temperatures in °C or °F (only the display; everything is stored in °C).
+  notify_services:
+    name: Notify services
+    description: >-
+      Default notify actions for alarms and vent advice, e.g. notify.mobile_app_my_phone.
+      You can also pick them from a list in BBQ Cook's Settings page.
+  smoothing:
+    name: Temperature smoothing
+    description: >-
+      How much the probe readings are smoothed before the vent coach reacts.
+      low = quicker but jumpier, high = calmer but slower.
+  mqtt_discovery:
+    name: Create Home Assistant entities
+    description: >-
+      Publish the "BBQ Cook" device (temperatures, advice, Done button, ...) through MQTT
+      discovery. Needs the Mosquitto broker app.

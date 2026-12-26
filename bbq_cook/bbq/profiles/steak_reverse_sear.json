@@ -1,0 +1,92 @@
+{
+  "id": "steak_reverse_sear",
+  "group": "Beef",
+  "name": "Steak, reverse sear",
+  "summary": "Thick steaks: gentle smoke, then a hard sear.",
+  "meat_kind": "steak",
+  "default_weight_kg": 0.8,
+  "pit": {
+    "target": 115,
+    "min": 105,
+    "max": 125,
+    "tolerance": 10
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      52,
+      57
+    ],
+    "pull_max": 64,
+    "doneness_note": "Medium-rare 54-57 C after searing. Pull for the sear about 8-10 C below your final target."
+  },
+  "rest_min": [
+    5,
+    10
+  ],
+  "max_hold_min": 15,
+  "hours_per_kg": [
+    0.9,
+    1.1,
+    1.4
+  ],
+  "base_hours": 0.2,
+  "fuel": {
+    "kg": 3.0,
+    "guidance": "Half a firebox; you need enough lump left to get to 260 C+ for the sear."
+  },
+  "notes": "Smoke indirect at ~110-120 C until 8-10 C below the final temperature (e.g. 46 C for medium-rare), then sear direct at 260 C+. Sources: J. Kenji Lopez-Alt, Serious Eats 'The Reverse Sear' article; AmazingRibs.com reverse sear guide.",
+  "safety": "steak",
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Smoke",
+      "until": {
+        "meat": 46
+      },
+      "do": "Indirect, lid closed.",
+      "why": "Gentle heat cooks it the same colour from edge to edge."
+    },
+    {
+      "id": "heat",
+      "type": "hot",
+      "name": "Heat up for the sear",
+      "off": true,
+      "pit": 260,
+      "tolerance": 15,
+      "until": {
+        "pit": 228
+      },
+      "auto": false,
+      "do": "Take the meat off, stand it on a warm tray and tent it loosely with foil. Open the vents when I say. Put it back once the pit is hot.",
+      "why": "A kamado needs 15-30 minutes to get this hot. If the meat stays on it is overcooked before the surface is ready.",
+      "checklist": [
+        "Steak off and tented",
+        "Deflector out (gloves)"
+      ],
+      "next": "Pit is hot, meat back on"
+    },
+    {
+      "id": "sear",
+      "type": "hot",
+      "name": "Sear",
+      "pit": 260,
+      "tolerance": 35,
+      "until": {
+        "minutes": 3
+      },
+      "do": "Direct over the coals, 60-90 seconds a side. Open the lid slowly.",
+      "why": "A hot crust at the very end, so the middle doesn't overcook."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "52-57 °C is medium rare. Rest it 5-10 minutes.",
+      "next": "It's done, rest it"
+    }
+  ]
+}

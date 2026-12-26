@@ -1,0 +1,61 @@
+{
+  "id": "pork_shoulder_sliced",
+  "group": "Pork",
+  "name": "Pork shoulder, sliced",
+  "summary": "Boston butt or collar cooked tender but firm enough to slice.",
+  "meat_kind": "pork",
+  "default_weight_kg": 2.5,
+  "pit": {
+    "target": 150,
+    "min": 130,
+    "max": 165,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      65,
+      77
+    ],
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      80,
+      85
+    ],
+    "pull_max": 95
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Cook",
+      "until": {
+        "meat": 80
+      },
+      "do": "Indirect, fat side up, lid closed."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "80-85 °C: tender but it still holds together in slices. A probe goes in with a little resistance.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    20,
+    40
+  ],
+  "max_hold_min": 120,
+  "hours_per_kg": [
+    1.1,
+    1.4,
+    1.75
+  ],
+  "base_hours": 0.4,
+  "fuel": {
+    "kg": 3.5,
+    "guidance": ""
+  },
+  "notes": "Slicing range from general low-and-slow practice, below the 92-96 °C used for pulling. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them."
+}

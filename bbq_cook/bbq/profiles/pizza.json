@@ -1,0 +1,69 @@
+{
+  "id": "pizza",
+  "group": "High heat",
+  "name": "Pizza",
+  "summary": "Stone in, dome hot. Uses a lot of charcoal.",
+  "meat_kind": "none",
+  "default_weight_kg": 0.5,
+  "pit": {
+    "target": 320,
+    "min": 280,
+    "max": 370,
+    "tolerance": 25
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": null,
+    "pull_max": null
+  },
+  "stages": [
+    {
+      "id": "bake",
+      "type": "hot",
+      "name": "Bake",
+      "tolerance": 25,
+      "do": "Stone heated through for at least 30 minutes. Launch, close the lid, look after 3 minutes, turn once. Let the pit recover between pizzas.",
+      "why": "The stone does the base, the dome does the top, so both must be hot.",
+      "next": "Last pizza is out"
+    }
+  ],
+  "rest_min": [
+    0,
+    0
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "base_hours": 0.2,
+  "fuel": {
+    "kg": 4.0,
+    "guidance": ""
+  },
+  "notes": "No meat probe needed. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "none",
+  "setup": "pizza, stone on the deflector",
+  "hold_min": 30,
+  "fire_up_h": 1.25,
+  "text": {
+    "meat_on": {
+      "title": "First pizza",
+      "do": "Stone hot, flour or semolina on the peel. Open the lid slowly (a hot kamado can flash), launch, close the lid.",
+      "why": "",
+      "checklist": [
+        "Stone has been in for 30 minutes or more"
+      ],
+      "next": "Pizza is on"
+    },
+    "carve": {
+      "title": "Eat",
+      "do": "Close both vents to save the leftover charcoal.",
+      "why": "",
+      "next": "Finish cook"
+    }
+  }
+}

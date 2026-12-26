@@ -1,0 +1,62 @@
+{
+  "id": "steak_hot",
+  "group": "Beef",
+  "name": "Steak, hot and fast",
+  "summary": "Steaks up to about 3 cm, straight over the coals.",
+  "meat_kind": "steak",
+  "default_weight_kg": 0.6,
+  "pit": {
+    "target": 260,
+    "min": 230,
+    "max": 300,
+    "tolerance": 20
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      52,
+      57
+    ],
+    "pull_max": 66
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Grill",
+      "until": {
+        "meat": 52
+      },
+      "do": "Direct over the coals. Turn every minute. Open the lid slowly: a hot kamado can flash.",
+      "why": "Thin steaks cook before the middle needs help."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "52-57 °C is medium rare. Pull it 2-3 °C early, it keeps climbing.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    5,
+    10
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.3,
+    0.4,
+    0.6
+  ],
+  "base_hours": 0.05,
+  "fuel": {
+    "kg": 2.5,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "steak",
+  "setup": "direct",
+  "hold_min": 15
+}

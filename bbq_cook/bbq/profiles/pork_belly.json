@@ -1,0 +1,106 @@
+{
+  "id": "pork_belly",
+  "group": "Pork",
+  "name": "Pork belly with crackling",
+  "summary": "Slow until the fat is soft, then hot until the rind puffs.",
+  "meat_kind": "belly",
+  "default_weight_kg": 1.5,
+  "pit": {
+    "target": 140,
+    "min": 130,
+    "max": 155,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      80,
+      88
+    ],
+    "pull_max": 98
+  },
+  "stages": [
+    {
+      "id": "roast",
+      "type": "cook",
+      "name": "Slow roast",
+      "until": {
+        "meat": 80
+      },
+      "do": "Indirect, rind up and dead level, lid closed.",
+      "why": "Belly needs time for the fat to soften, and low heat dries the rind."
+    },
+    {
+      "id": "heat",
+      "type": "hot",
+      "name": "Heat up for the crackling",
+      "off": true,
+      "pit": 240,
+      "tolerance": 15,
+      "until": {
+        "pit": 228
+      },
+      "auto": false,
+      "do": "Take the meat off, stand it on a warm tray and tent it loosely with foil. Open the vents when I say. Put it back once the pit is hot.",
+      "why": "A kamado needs 15-30 minutes to get this hot. If the meat stays on it is overcooked before the surface is ready.",
+      "checklist": [
+        "Meat off and tented, probe left in",
+        "Charcoal looks like enough for another half hour"
+      ],
+      "next": "Pit is hot, meat back on"
+    },
+    {
+      "id": "crackle",
+      "type": "hot",
+      "name": "Crackling",
+      "pit": 240,
+      "tolerance": 15,
+      "until": {
+        "minutes": 20
+      },
+      "do": "Rind up, high under the dome. Keep the lid shut, look after 15 minutes and turn it if one side is ahead. Cover any spot that browns too fast with a scrap of foil.",
+      "why": "Dry rind plus salt plus fierce heat is what makes it bubble. Steam softens it, so no water in the drip tray at this stage.",
+      "checklist": [
+        "Drip tray dry, no water",
+        "Rind facing up and level"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "Rind puffed and crisp all over, and a skewer slides easily through the meat.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    10,
+    15
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    1.0,
+    1.3,
+    1.7
+  ],
+  "base_hours": 1.4,
+  "fuel": {
+    "kg": 4.2,
+    "guidance": ""
+  },
+  "notes": "Technique: RecipeTin Eats 'Pork Roast with Crispy Crackling' (160 °C, then 250 °C for 30 min) and 'Crispy Pork Belly' (140 °C, then 240 °C for 30 min), adapted from an oven to a kamado. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "text": {
+    "prep": {
+      "extra": [
+        "Rind bone dry: uncovered in the fridge overnight, then patted dry with paper towel",
+        "Oil and plenty of fine salt rubbed into the rind just before it goes on",
+        "Roast sits level so the rind heats evenly (scrunched foil under the low side)"
+      ]
+    },
+    "rest": {
+      "do": "Rest {rest_lo}-{rest_hi} min. Rest it uncovered, so steam doesn't soften the crackling."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "beef_short_ribs",
+  "group": "Beef",
+  "name": "Beef short ribs",
+  "summary": "Plate ribs, low and slow until they wobble.",
+  "meat_kind": "brisket",
+  "default_weight_kg": 2.5,
+  "pit": {
+    "target": 130,
+    "min": 120,
+    "max": 145,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      65,
+      77
+    ],
+    "wrap": {
+      "temp": [
+        74,
+        80
+      ],
+      "material": "butcher paper",
+      "optional": true,
+      "hint": "Optional, once the bark is set."
+    },
+    "probe_tender_from": null,
+    "done": [
+      93,
+      97
+    ],
+    "pull_max": 99,
+    "tender": true
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Smoke",
+      "until": {
+        "meat": 90
+      },
+      "do": "Bone side down, lid closed.",
+      "why": "Lots of connective tissue: it needs time above 85 °C to melt."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Probe-tender check",
+      "do": "Tender decides: a probe should slide in like soft butter, usually 93-97 °C.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    30,
+    60
+  ],
+  "max_hold_min": 180,
+  "hours_per_kg": [
+    2.2,
+    2.8,
+    3.4
+  ],
+  "base_hours": 0.5,
+  "fuel": {
+    "kg": 4.0,
+    "guidance": ""
+  },
+  "notes": "Same finish as brisket. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them."
+}

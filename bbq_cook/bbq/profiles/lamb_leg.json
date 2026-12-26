@@ -1,0 +1,59 @@
+{
+  "id": "lamb_leg",
+  "group": "Lamb",
+  "name": "Leg of lamb",
+  "summary": "Bone-in or butterflied, roasted pink.",
+  "meat_kind": "roast",
+  "default_weight_kg": 2.2,
+  "pit": {
+    "target": 165,
+    "min": 150,
+    "max": 180,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      60,
+      65
+    ],
+    "pull_max": 76
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 60
+      },
+      "do": "Indirect, lid closed."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "60-65 °C is medium rare to medium, 70 °C well done. Keep the probe off the bone.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    15,
+    25
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.55,
+    0.75,
+    0.95
+  ],
+  "base_hours": 0.35,
+  "fuel": {
+    "kg": 3.0,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "steak"
+}

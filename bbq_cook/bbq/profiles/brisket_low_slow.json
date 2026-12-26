@@ -1,0 +1,77 @@
+{
+  "id": "brisket_low_slow",
+  "group": "Beef",
+  "name": "Brisket, low and slow",
+  "summary": "Whole packer, 10-14 h. The classic.",
+  "meat_kind": "brisket",
+  "default_weight_kg": 5.0,
+  "pit": {
+    "target": 125,
+    "min": 115,
+    "max": 135,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      65,
+      77
+    ],
+    "wrap": {
+      "temp": [
+        72,
+        77
+      ],
+      "material": "butcher paper",
+      "optional": true,
+      "hint": "Go by the bark, not the number: dark, dry, and it doesn't rub off. If it isn't there yet, wait. Tip off any pooled juice first."
+    },
+    "probe_tender_from": 90,
+    "done": [
+      93,
+      96
+    ],
+    "pull_max": 98,
+    "slice_at": [
+      60,
+      65
+    ]
+  },
+  "rest_min": [
+    60,
+    120
+  ],
+  "max_hold_min": 240,
+  "hours_per_kg": [
+    1.8,
+    2.3,
+    2.9
+  ],
+  "base_hours": 0.5,
+  "fuel": {
+    "kg": 4.5,
+    "guidance": "Fill the firebox with large lump to the top of the fire ring (roughly 4-5 kg in a 23\"; scale for your model). Big lumps at the bottom, smaller on top. Light one spot in the centre for a slow, clean burn."
+  },
+  "notes": "Pit 120-135 C (250-275 F), wrap in butcher paper at about 72-77 C (160-170 F) once the bark is set, pull at 93-96 C (200-205 F) when probe-tender, rest 1-2 h wrapped in a towel in a cooler; whole packer roughly 10-14 h. Sources: Aaron Franklin & Jordan Mackay, 'Franklin Barbecue: A Meat-Smoking Manifesto' (2015) for pit range, paper wrap and probe-tender doneness; Meathead Goldwyn, AmazingRibs.com 'The Stall' article for the evaporative-cooling stall at ~65-75 C. Hours per kg are a planning estimate only; every brisket differs.",
+  "text": {
+    "probe_tender": {
+      "do": "Slide a skewer into the thickest part in a few places. Take the brisket off as soon as it goes in easily, even if that is before 93 °C. If it grips, check again in 15 minutes."
+    },
+    "rest": {
+      "do": "Open the wrap for 10-15 min to let the steam out, then rest it until the middle is 60-65 °C. Shut both vents to put the fire out.",
+      "why": "Sliced hotter than that, the juice runs out and the meat dries quickly. If dinner is later, hold it wrapped and keep the meat above 60 °C.",
+      "checklist": [
+        "Steam let out",
+        "Meat probe still in the thickest part",
+        "Both vents fully closed (saves the leftover charcoal)"
+      ]
+    },
+    "carve": {
+      "do": "Middle at 60-65 °C? If the bark is soft, crisp the outside briefly under a hot grill. Then slice across the grain, pencil-thick, only what you're eating now, and spoon the juices over.",
+      "checklist": [
+        "Middle is 60-65 °C",
+        "Uncut meat kept whole and wrapped",
+        "Note what worked for next time"
+      ]
+    }
+  }
+}

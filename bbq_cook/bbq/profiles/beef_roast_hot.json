@@ -1,0 +1,59 @@
+{
+  "id": "beef_roast_hot",
+  "group": "Beef",
+  "name": "Beef roast, classic",
+  "summary": "One steady temperature from start to finish.",
+  "meat_kind": "roast",
+  "default_weight_kg": 2.0,
+  "pit": {
+    "target": 175,
+    "min": 160,
+    "max": 190,
+    "tolerance": 10
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      58,
+      63
+    ],
+    "pull_max": 74
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 58
+      },
+      "do": "Indirect, lid closed."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "58-63 °C for medium rare to medium. It climbs about 3-5 °C while it rests.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    15,
+    25
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.6,
+    0.75,
+    1.0
+  ],
+  "base_hours": 0.3,
+  "fuel": {
+    "kg": 3.0,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "steak"
+}

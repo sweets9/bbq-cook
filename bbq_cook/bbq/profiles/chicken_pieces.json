@@ -1,0 +1,59 @@
+{
+  "id": "chicken_pieces",
+  "group": "Poultry",
+  "name": "Chicken pieces",
+  "summary": "Thighs, drumsticks, wings, marylands.",
+  "meat_kind": "chicken",
+  "default_weight_kg": 0.6,
+  "pit": {
+    "target": 185,
+    "min": 170,
+    "max": 200,
+    "tolerance": 10
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      75,
+      82
+    ],
+    "pull_max": 90
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 75
+      },
+      "do": "Skin up, indirect. Finish over the coals for crisper skin."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "75 °C in the thickest piece. Thighs and drumsticks are nicer at 80 °C or more.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    5,
+    10
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.9,
+    1.2,
+    1.6
+  ],
+  "base_hours": 0.1,
+  "fuel": {
+    "kg": 2.3,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "hold_min": 20
+}

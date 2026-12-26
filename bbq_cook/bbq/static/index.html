@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<!--BASE-->
+<script>
+/* Every URL in this app is relative, so it works at "/" and under a Home Assistant
+   ingress prefix. Make sure the page URL ends in "/" (".../ingress/abc" -> ".../ingress/abc/")
+   before anything else is resolved; with an injected <base> use exactly that path. */
+(function () {
+  var b = document.querySelector("base"), want = b ? new URL(b.href).pathname : location.pathname;
+  if (!/\/$/.test(want)) want += "/";
+  if (location.pathname !== want) history.replaceState(null, "", want + location.search + location.hash);
+  try { if (window.top !== window) document.documentElement.classList.add("embedded"); } catch (e) { document.documentElement.classList.add("embedded"); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff8f0" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Sidekick chef for your Komodo Kamado">
+<title>BBQ Cook</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/icons/icon-192.png">
+<link rel="stylesheet" href="static/vendor/uPlot.min.css">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a href="#/" class="brand" aria-label="BBQ Cook home"><img src="static/icons/icon.svg" alt="" width="28" height="28"> <span class="brand-name">BBQ Cook</span></a>
+  <span id="simbadge" class="simbadge" hidden></span>
+  <span id="clock" class="clock" aria-live="off"></span>
+  <span id="conn" class="conn" role="status" title="Connection to the server"><span class="dot" aria-hidden="true"></span><span id="conn-txt">Connecting</span></span>
+</header>
+<div id="alarm-banner" class="alarm-banner" role="alert" aria-live="assertive" hidden></div>
+<div id="alarm-full" class="alarm-full" role="alertdialog" aria-modal="true" aria-labelledby="alarm-full-title" hidden>
+  <div class="alarm-full-inner">
+    <h2 id="alarm-full-title"></h2>
+    <p id="alarm-full-msg"></p>
+    <div class="row">
+      <button id="alarm-full-ack" class="btn big primary">OK, got it</button>
+      <button id="alarm-full-snooze" class="btn big">Snooze 10 min</button>
+    </div>
+  </div>
+</div>
+<main id="main" tabindex="-1"></main>
+<nav class="tabbar" aria-label="Main">
+  <a href="#/" data-tab="cook"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.6 3.2 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4.3 2.6-5.4.2 1.7 1 2.8 2.3 3.3.6-2.7-.4-5.6.6-8.4z"/></svg>Cook</a>
+  <a href="#/history" data-tab="history"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></svg>History</a>
+  <a href="#/settings" data-tab="settings"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Settings</a>
+  <a href="#/help" data-tab="help"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.2.9-1.2 1.7v.6"/><path d="M12 17.2v.1"/></svg>Help</a>
+</nav>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="static/vendor/uPlot.iife.min.js"></script>
+<script src="static/help.js"></script>
+<script src="static/app.js"></script>
+<script src="static/graph.js"></script>
+<script src="static/cookedit.js"></script>
+<script>boot();</script>
+</body>
+</html>

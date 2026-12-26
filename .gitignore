@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+certs/
+test-results/
+/tmp/
+*.egg-info/
+.cache/

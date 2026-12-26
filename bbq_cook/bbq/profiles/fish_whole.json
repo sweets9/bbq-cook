@@ -1,0 +1,59 @@
+{
+  "id": "fish_whole",
+  "group": "Fish",
+  "name": "Whole fish",
+  "summary": "Snapper, barramundi and friends.",
+  "meat_kind": "fish",
+  "default_weight_kg": 1.2,
+  "pit": {
+    "target": 190,
+    "min": 170,
+    "max": 210,
+    "tolerance": 12
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      63,
+      66
+    ],
+    "pull_max": 72
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 63
+      },
+      "do": "Oiled grate, indirect, lid closed. Turn once or not at all."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "63 °C at the thickest part behind the head, and it flakes off the bone.",
+      "next": "It's done, serve it"
+    }
+  ],
+  "rest_min": [
+    0,
+    0
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.4,
+    0.6,
+    0.8
+  ],
+  "base_hours": 0.1,
+  "fuel": {
+    "kg": 2.2,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "hold_min": 20
+}

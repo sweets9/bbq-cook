@@ -1,0 +1,41 @@
+{
+  "id": "whole_chicken",
+  "group": "Poultry",
+  "name": "Whole chicken",
+  "summary": "Crisp skin, about 1.5-2 h.",
+  "meat_kind": "chicken",
+  "default_weight_kg": 1.8,
+  "pit": {
+    "target": 170,
+    "min": 160,
+    "max": 185,
+    "tolerance": 10
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      75,
+      80
+    ],
+    "pull_max": 85,
+    "doneness_note": "At least 75 °C in the thickest part of the breast; thighs are best at 80-85 °C. Don't touch bone with the probe."
+  },
+  "rest_min": [
+    10,
+    20
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.75,
+    0.95,
+    1.15
+  ],
+  "base_hours": 0.0,
+  "fuel": {
+    "kg": 2.5,
+    "guidance": "Half a firebox is plenty for a 2 h cook at 170 C."
+  },
+  "notes": "Pit 160-180 °C for crisp skin, about 1.5-2 h for a 1.8 kg bird. Sources: AmazingRibs.com (Meathead Goldwyn) poultry guide for technique. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app."
+}

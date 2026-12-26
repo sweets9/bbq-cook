@@ -1,0 +1,59 @@
+{
+  "id": "salmon",
+  "group": "Fish",
+  "name": "Salmon side",
+  "summary": "Gently smoked in under an hour.",
+  "meat_kind": "fish",
+  "default_weight_kg": 1.0,
+  "pit": {
+    "target": 125,
+    "min": 110,
+    "max": 150,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      63,
+      65
+    ],
+    "pull_max": 70
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Smoke",
+      "until": {
+        "meat": 63
+      },
+      "do": "Skin down on foil or a plank, indirect. No turning."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "63 °C in the thickest part, flaking easily. Many people take it off earlier for a softer texture; that is below the guidance.",
+      "next": "It's done, serve it"
+    }
+  ],
+  "rest_min": [
+    0,
+    0
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.6,
+    0.85,
+    1.2
+  ],
+  "base_hours": 0.15,
+  "fuel": {
+    "kg": 2.0,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "hold_min": 20
+}

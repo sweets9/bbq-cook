@@ -1,0 +1,66 @@
+{
+  "id": "turkey",
+  "group": "Poultry",
+  "name": "Turkey",
+  "summary": "Whole bird. Defrost it fully in the fridge first: that takes days.",
+  "meat_kind": "chicken",
+  "default_weight_kg": 5.0,
+  "pit": {
+    "target": 165,
+    "min": 155,
+    "max": 180,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      75,
+      80
+    ],
+    "pull_max": 85
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 75
+      },
+      "do": "Indirect, breast up. Foil over the breast if it browns too fast.",
+      "why": "Breast dries out before the legs are done, so shield it."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "75 °C in the thickest part of the breast AND the thigh, not touching bone.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    20,
+    40
+  ],
+  "max_hold_min": 45,
+  "hours_per_kg": [
+    0.45,
+    0.55,
+    0.7
+  ],
+  "base_hours": 0.4,
+  "fuel": {
+    "kg": 3.8,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "text": {
+    "prep": {
+      "extra": [
+        "Fully defrosted: no ice in the cavity"
+      ]
+    }
+  }
+}

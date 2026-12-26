@@ -1,0 +1,71 @@
+{
+  "id": "ham_glazed",
+  "group": "Pork",
+  "name": "Glazed ham (ready to eat)",
+  "summary": "A cooked leg ham: warm it gently, then glaze.",
+  "meat_kind": "ham",
+  "default_weight_kg": 5.0,
+  "pit": {
+    "target": 150,
+    "min": 130,
+    "max": 165,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      60,
+      65
+    ],
+    "pull_max": 75
+  },
+  "stages": [
+    {
+      "id": "warm",
+      "type": "cook",
+      "name": "Warm through",
+      "until": {
+        "meat": 50
+      },
+      "do": "Rind off, fat scored, cut side down in a tray with a splash of water. Indirect."
+    },
+    {
+      "id": "glaze",
+      "type": "hot",
+      "name": "Glaze",
+      "pit": 190,
+      "tolerance": 12,
+      "until": {
+        "minutes": 20
+      },
+      "do": "Brush on the glaze and again every 10-15 minutes. Sugar burns fast: foil over dark spots.",
+      "why": "The higher heat sets the glaze."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "60 °C in the centre and a dark, sticky glaze.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    10,
+    20
+  ],
+  "max_hold_min": 60,
+  "hours_per_kg": [
+    0.35,
+    0.45,
+    0.6
+  ],
+  "base_hours": 0.4,
+  "fuel": {
+    "kg": 3.5,
+    "guidance": ""
+  },
+  "notes": "A ready-to-eat ham only needs reheating. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "ham_cooked"
+}

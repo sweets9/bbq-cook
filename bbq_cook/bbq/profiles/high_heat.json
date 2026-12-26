@@ -1,0 +1,59 @@
+{
+  "id": "high_heat",
+  "group": "High heat",
+  "name": "High heat grilling",
+  "summary": "Hot and direct for anything: skewers, chops, veg.",
+  "meat_kind": "steak",
+  "default_weight_kg": 0.6,
+  "pit": {
+    "target": 250,
+    "min": 220,
+    "max": 300,
+    "tolerance": 20
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      75,
+      80
+    ],
+    "pull_max": null
+  },
+  "stages": [
+    {
+      "id": "grill",
+      "type": "cook",
+      "name": "Grill",
+      "until": {},
+      "do": "Your call. Open the lid slowly, stand back, wear gloves."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "Check each piece. 75 °C for poultry and mince, 63 °C for whole cuts and fish.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    0,
+    5
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.4,
+    0.6,
+    0.9
+  ],
+  "base_hours": 0.1,
+  "fuel": {
+    "kg": 3.0,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "setup": "direct",
+  "hold_min": 15,
+  "safety": "none"
+}

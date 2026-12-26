@@ -1,0 +1,7 @@
+# Runtime dependencies (the add-on image and the standalone app both install exactly these).
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0
+websockets==17.4
+paho-mqtt==2.2.0
+tzdata==2026.6

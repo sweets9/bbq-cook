@@ -1,0 +1,52 @@
+{
+  "id": "lamb_shoulder",
+  "group": "Lamb",
+  "name": "Lamb shoulder (pulled)",
+  "summary": "Slow until it falls off the bone.",
+  "meat_kind": "lamb",
+  "default_weight_kg": 2.2,
+  "pit": {
+    "target": 140,
+    "min": 125,
+    "max": 150,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      65,
+      75
+    ],
+    "wrap": {
+      "temp": [
+        70,
+        76
+      ],
+      "material": "foil with a splash of stock",
+      "optional": true,
+      "hint": "Optional: wrap to push through the stall and keep it moist."
+    },
+    "probe_tender_from": 88,
+    "done": [
+      90,
+      95
+    ],
+    "pull_max": 96,
+    "tender_test": "Shoulder blade should pull out cleanly and the meat shred with a fork."
+  },
+  "rest_min": [
+    30,
+    60
+  ],
+  "max_hold_min": 180,
+  "hours_per_kg": [
+    1.8,
+    2.2,
+    2.7
+  ],
+  "base_hours": 0.0,
+  "fuel": {
+    "kg": 3.5,
+    "guidance": "Firebox about two thirds full for a 5-6 h cook."
+  },
+  "notes": "Pit 130-150 C, pulled lamb shoulder done around 90-95 C and when the blade bone pulls clean; about 5-6 h for a 2-2.5 kg bone-in shoulder. Sources: general low-and-slow practice (AmazingRibs.com and Australian lamb guides); treat as a starting estimate and refine with your own cook notes."
+}

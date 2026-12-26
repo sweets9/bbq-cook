@@ -1,0 +1,88 @@
+{
+  "id": "pork_crackling_start",
+  "group": "Pork",
+  "name": "Pork roast, crackling first",
+  "summary": "Hot start to blister the rind, then roast gently. Less control on a kamado because it cools slowly.",
+  "meat_kind": "roast",
+  "default_weight_kg": 2.5,
+  "pit": {
+    "target": 165,
+    "min": 150,
+    "max": 180,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      65,
+      70
+    ],
+    "pull_max": 80
+  },
+  "stages": [
+    {
+      "id": "crackle",
+      "type": "hot",
+      "name": "Crackling",
+      "pit": 245,
+      "tolerance": 20,
+      "until": {
+        "minutes": 25,
+        "meat": 55
+      },
+      "do": "Rind up, high under the dome. Keep the lid shut, look after 15 minutes and turn it if one side is ahead. Cover any spot that browns too fast with a scrap of foil.",
+      "why": "Dry rind plus salt plus fierce heat is what makes it bubble. Steam softens it, so no water in the drip tray at this stage.",
+      "checklist": [
+        "Drip tray dry, no water",
+        "Rind facing up and level"
+      ]
+    },
+    {
+      "id": "roast",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 65
+      },
+      "do": "Vents down and leave it. The pit takes 30 minutes or more to drift down and the meat keeps cooking on the way, so watch the meat, not the clock.",
+      "why": "The rind is set; now the middle catches up at a gentler heat."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "65-70 °C in the thickest part. If the rind has patches that didn't bubble, finish them over the hot side for a few minutes.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    10,
+    20
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.5,
+    0.7,
+    0.95
+  ],
+  "base_hours": 0.4,
+  "fuel": {
+    "kg": 3.8,
+    "guidance": ""
+  },
+  "notes": "Technique: RecipeTin Eats 'Pork Roast with Crispy Crackling' (160 °C, then 250 °C for 30 min) and 'Crispy Pork Belly' (140 °C, then 240 °C for 30 min), adapted from an oven to a kamado. Same two temperatures, other way round. A kamado heats quickly but cools very slowly, so finishing hot is the easier way round. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "text": {
+    "prep": {
+      "extra": [
+        "Rind bone dry: uncovered in the fridge overnight, then patted dry with paper towel",
+        "Oil and plenty of fine salt rubbed into the rind just before it goes on",
+        "Roast sits level so the rind heats evenly (scrunched foil under the low side)"
+      ]
+    },
+    "rest": {
+      "do": "Rest {rest_lo}-{rest_hi} min. Rest it uncovered, so steam doesn't soften the crackling."
+    }
+  }
+}

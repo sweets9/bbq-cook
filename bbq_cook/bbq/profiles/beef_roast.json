@@ -1,0 +1,91 @@
+{
+  "id": "beef_roast",
+  "group": "Beef",
+  "name": "Beef roast, reverse sear",
+  "summary": "Rib, sirloin or rump. Slow, then a hard sear.",
+  "meat_kind": "roast",
+  "default_weight_kg": 2.0,
+  "pit": {
+    "target": 120,
+    "min": 110,
+    "max": 135,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      55,
+      60
+    ],
+    "pull_max": 72
+  },
+  "stages": [
+    {
+      "id": "roast",
+      "type": "cook",
+      "name": "Slow roast",
+      "until": {
+        "meat": 50
+      },
+      "do": "Indirect, lid closed.",
+      "why": "Low heat gives the same colour from edge to edge."
+    },
+    {
+      "id": "heat",
+      "type": "hot",
+      "name": "Heat up for the sear",
+      "off": true,
+      "pit": 250,
+      "tolerance": 15,
+      "until": {
+        "pit": 235
+      },
+      "auto": false,
+      "do": "Take the meat off, stand it on a warm tray and tent it loosely with foil. Open the vents when I say. Put it back once the pit is hot.",
+      "why": "A kamado needs 15-30 minutes to get this hot. If the meat stays on it is overcooked before the surface is ready.",
+      "checklist": [
+        "Meat off and tented, probe left in",
+        "Charcoal looks like enough for another half hour"
+      ],
+      "next": "Pit is hot, meat back on"
+    },
+    {
+      "id": "brown",
+      "type": "hot",
+      "name": "Sear",
+      "pit": 250,
+      "tolerance": 20,
+      "until": {
+        "minutes": 6
+      },
+      "do": "Brown every side, a minute or two each. Lid shut in between.",
+      "why": "A hot, quick crust at the end."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "55-60 °C is medium rare, 60-65 medium. It climbs a few degrees while it rests.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    10,
+    20
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.9,
+    1.15,
+    1.5
+  ],
+  "base_hours": 0.7,
+  "fuel": {
+    "kg": 3.8,
+    "guidance": ""
+  },
+  "notes": "Reverse sear method. The default finish is medium rare, below the 63 °C guidance: raise it if you prefer. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them.",
+  "safety": "steak"
+}

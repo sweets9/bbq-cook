@@ -1,0 +1,58 @@
+{
+  "id": "pork_loin",
+  "group": "Pork",
+  "name": "Pork loin roast",
+  "summary": "Lean loin without rind, pulled the moment it's ready.",
+  "meat_kind": "roast",
+  "default_weight_kg": 1.5,
+  "pit": {
+    "target": 155,
+    "min": 140,
+    "max": 170,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      63,
+      67
+    ],
+    "pull_max": 72
+  },
+  "stages": [
+    {
+      "id": "cook",
+      "type": "cook",
+      "name": "Roast",
+      "until": {
+        "meat": 63
+      },
+      "do": "Indirect, lid closed. Loin is lean: it goes from juicy to dry in a few degrees."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "63 °C in the centre, then rest at least 3 minutes. A little pink is fine.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    5,
+    15
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.6,
+    0.8,
+    1.05
+  ],
+  "base_hours": 0.35,
+  "fuel": {
+    "kg": 2.5,
+    "guidance": ""
+  },
+  "notes": "Lean cut, so it is pulled at the safe minimum. Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them."
+}

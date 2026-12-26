@@ -1,0 +1,51 @@
+{
+  "id": "custom",
+  "group": "Your own",
+  "name": "Custom",
+  "summary": "A blank low-and-slow cook to make your own.",
+  "meat_kind": "pork",
+  "default_weight_kg": 3.0,
+  "pit": {
+    "target": 125,
+    "min": 110,
+    "max": 150,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      65,
+      77
+    ],
+    "wrap": {
+      "temp": [
+        72,
+        77
+      ],
+      "material": "butcher paper or foil",
+      "optional": true,
+      "hint": ""
+    },
+    "probe_tender_from": 90,
+    "done": [
+      93,
+      96
+    ],
+    "pull_max": 98
+  },
+  "rest_min": [
+    30,
+    90
+  ],
+  "max_hold_min": 180,
+  "hours_per_kg": [
+    1.5,
+    2.0,
+    2.5
+  ],
+  "base_hours": 0.0,
+  "fuel": {
+    "kg": 4.0,
+    "guidance": "Fill to suit the cook length: roughly 0.25 kg of lump per hour at 125 C plus 0.5 kg for lighting."
+  },
+  "notes": "Edit me. Starting values are generic low-and-slow numbers."
+}

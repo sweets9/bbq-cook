@@ -1,0 +1,39 @@
+{
+  "id": "monitor",
+  "group": "Your own",
+  "name": "Just monitor my probes",
+  "summary": "No steps, no advice. Graph, your own alerts, history.",
+  "monitor": true,
+  "meat_kind": "none",
+  "default_weight_kg": 1.0,
+  "pit": {
+    "target": 120,
+    "min": 40,
+    "max": 400,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": null,
+    "pull_max": null
+  },
+  "rest_min": [
+    0,
+    0
+  ],
+  "max_hold_min": 0,
+  "hours_per_kg": [
+    1,
+    1,
+    1
+  ],
+  "base_hours": 0,
+  "safety": "none",
+  "fuel": {
+    "kg": 3.0,
+    "guidance": ""
+  },
+  "notes": "Works with any cooker and any food."
+}

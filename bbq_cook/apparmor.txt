@@ -1,0 +1,62 @@
+#include <tunables/global>
+
+# AppArmor profile for the BBQ Cook app (no s6: Docker's init runs /run.sh, which execs Python).
+# Allows: running the shells/tools bashio needs, Python and its libraries, reading the app,
+# read/write of /data (SQLite, options.json, photos) and /tmp, and TCP/UDP networking
+# (ingress, Supervisor API, MQTT, DNS). Nothing else on the host is mapped into the container.
+profile bbq_cook flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network netlink raw,
+
+  signal (send) set=(kill,term,int,hup,cont),
+  signal (receive) peer=*_bbq_cook,
+  signal (receive) peer=unconfined,
+  signal (receive) peer=docker-default,
+
+  # Docker's init (config.yaml init: true) and the entry script
+  /sbin/docker-init ix,
+  /dev/init ix,
+  /run.sh rix,
+
+  # Shells and tools used by run.sh / bashio / the HEALTHCHECK
+  /bin/** ix,
+  /usr/bin/** ix,
+  /usr/lib/bashio/** r,
+  /usr/lib/bashio/bashio ix,
+
+  # Python
+  /usr/local/bin/** ix,
+  /usr/local/lib/** mr,
+  /usr/lib/** mr,
+  /lib/** mr,
+  /app/ r,
+  /app/** r,
+
+  # Config and system files read by Python, bashio, curl, DNS resolution, time zones
+  /etc/** r,
+  /usr/share/** r,
+  /proc/** r,
+  /sys/fs/cgroup/** r,
+  /sys/devices/system/cpu/** r,
+  /dev/null rw,
+  /dev/zero r,
+  /dev/random r,
+  /dev/urandom r,
+  /dev/tty rw,
+  /dev/pts/* rw,
+  /dev/shm/** rwk,
+
+  # App data (SQLite database + WAL, options.json, photos, snapshot) and temp files
+  /data/ r,
+  /data/** rwkl,
+  /tmp/ r,
+  /tmp/** rwkl,
+
+  deny /proc/sys/kernel/** w,
+  deny /sys/** w,
+}

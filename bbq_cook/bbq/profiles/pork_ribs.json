@@ -1,0 +1,52 @@
+{
+  "id": "pork_ribs",
+  "group": "Pork",
+  "name": "Pork ribs",
+  "summary": "Spare ribs, 5-6 h, bend test.",
+  "meat_kind": "ribs",
+  "default_weight_kg": 2.0,
+  "pit": {
+    "target": 125,
+    "min": 120,
+    "max": 135,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      65,
+      75
+    ],
+    "wrap": {
+      "temp": [
+        70,
+        75
+      ],
+      "material": "foil (optional, with a splash of liquid)",
+      "optional": true,
+      "hint": "Optional: wrap when the colour is where you like it (the '2' of 3-2-1)."
+    },
+    "probe_tender_from": 88,
+    "done": [
+      90,
+      95
+    ],
+    "pull_max": 96,
+    "tender_test": "Bend test: pick the rack up in the middle with tongs; it should bend to ~90 degrees and the surface should crack. Probe should slide in between bones like butter."
+  },
+  "rest_min": [
+    10,
+    20
+  ],
+  "max_hold_min": 60,
+  "hours_per_kg": [
+    2.2,
+    2.7,
+    3.2
+  ],
+  "base_hours": 0.0,
+  "fuel": {
+    "kg": 3.0,
+    "guidance": "Fill the firebox about half to two thirds; a 6 h cook at 125 C uses roughly 1.5-2 kg."
+  },
+  "notes": "Pit 120-130 C (250-265 F), ~5-6 h for spare ribs, done by bend test / probe-tender around 90-95 C between the bones. Sources: owner brief; AmazingRibs.com (Meathead Goldwyn) ribs guide and bend test; the classic 3-2-1 method (unwrapped / foil / sauce)."
+}

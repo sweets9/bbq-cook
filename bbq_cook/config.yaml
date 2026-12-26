@@ -1,0 +1,40 @@
+# Home Assistant app (add-on) configuration.
+# https://developers.home-assistant.io/docs/apps/configuration
+name: BBQ Cook
+version: "1.0.2"
+slug: bbq_cook
+description: Sidekick chef for a kamado. Guided cook, vent coach, alarms on your phone.
+arch:
+  - amd64
+# Defaults used on purpose (the linter wants them left out): startup: application
+# (starts after HA Core), boot: auto, init: true (Docker's init as PID 1, see Dockerfile),
+# ingress_port: 8099, backup: hot (backup_pre takes a consistent DB snapshot).
+# Health: the Dockerfile HEALTHCHECK polls /healthz; the Supervisor watchdog uses it
+# (the old `watchdog:` key is obsolete).
+#
+# The UI is only reachable through Home Assistant (sidebar panel, ingress); no host port.
+ingress: true
+panel_icon: mdi:grill
+panel_title: BBQ Cook
+panel_admin: false
+# HA REST/WebSocket through the Supervisor proxy with SUPERVISOR_TOKEN (no long-lived token).
+homeassistant_api: true
+# Mosquitto broker details from the Supervisor services API, if it is installed.
+# "want", not "need": without a broker the app still runs (no HA entities, it says so).
+services:
+  - mqtt:want
+timeout: 20
+backup_pre: python3 -m bbq.backup
+options:
+  log_level: info
+  units: C
+  notify_services: []
+  smoothing: normal
+  mqtt_discovery: true
+schema:
+  log_level: list(debug|info|warning|error)
+  units: list(C|F)
+  notify_services:
+    - "match(^notify\\.[a-z0-9_]+$)"
+  smoothing: list(low|normal|high)
+  mqtt_discovery: bool

@@ -1,0 +1,37 @@
+[project]
+name = "bbq-cook"
+version = "1.0.2"
+description = "Phone-first sidekick chef for a Komodo Kamado"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "playwright>=1.45", "psutil>=5.9"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:.*httpx.*:DeprecationWarning"]
+markers = [
+  "e2e: browser end-to-end tests (Playwright)",
+  "slow: long-running soak tests",
+  "container: builds and runs the add-on Docker image",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# The package lives in bbq_cook/ (the Home Assistant add-on folder) so the add-on
+# build context contains it; the standalone app installs the very same tree.
+[tool.setuptools]
+package-dir = {"" = "bbq_cook"}
+packages = ["bbq", "bbq.adapters"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["bbq_cook/requirements.txt"]}
+
+[tool.setuptools.package-data]
+bbq = ["static/**/*", "profiles/*.json"]

@@ -1,0 +1,77 @@
+{
+  "id": "brisket_hot_fast",
+  "group": "Beef",
+  "name": "Brisket, hot and fast",
+  "summary": "Same finish in 6-8 h, less forgiving.",
+  "meat_kind": "brisket",
+  "default_weight_kg": 4.5,
+  "pit": {
+    "target": 155,
+    "min": 150,
+    "max": 165,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": [
+      68,
+      78
+    ],
+    "wrap": {
+      "temp": [
+        72,
+        77
+      ],
+      "material": "butcher paper or foil",
+      "optional": false,
+      "hint": "Go by the bark, not the number: dark, dry, and it doesn't rub off. If it isn't there yet, wait. Tip off any pooled juice first."
+    },
+    "probe_tender_from": 90,
+    "done": [
+      93,
+      96
+    ],
+    "pull_max": 98,
+    "slice_at": [
+      60,
+      65
+    ]
+  },
+  "rest_min": [
+    60,
+    120
+  ],
+  "max_hold_min": 240,
+  "hours_per_kg": [
+    1.2,
+    1.55,
+    1.9
+  ],
+  "base_hours": 0.3,
+  "fuel": {
+    "kg": 4.0,
+    "guidance": "Fill to the top of the fire ring. Hot-and-fast burns roughly 50% more lump per hour than low-and-slow."
+  },
+  "notes": "Pit 150-165 C (300-325 F), about 6-8 h for a 4-5 kg brisket, wrap through the stall, same 93-96 C probe-tender finish. Sources: owner brief; AmazingRibs.com (Meathead Goldwyn) hot-and-fast brisket discussion; Franklin Barbecue for doneness by feel. Estimate only.",
+  "text": {
+    "probe_tender": {
+      "do": "Slide a skewer into the thickest part in a few places. Take the brisket off as soon as it goes in easily, even if that is before 93 °C. If it grips, check again in 15 minutes."
+    },
+    "rest": {
+      "do": "Open the wrap for 10-15 min to let the steam out, then rest it until the middle is 60-65 °C. Shut both vents to put the fire out.",
+      "why": "Sliced hotter than that, the juice runs out and the meat dries quickly. If dinner is later, hold it wrapped and keep the meat above 60 °C.",
+      "checklist": [
+        "Steam let out",
+        "Meat probe still in the thickest part",
+        "Both vents fully closed (saves the leftover charcoal)"
+      ]
+    },
+    "carve": {
+      "do": "Middle at 60-65 °C? If the bark is soft, crisp the outside briefly under a hot grill. Then slice across the grain, pencil-thick, only what you're eating now, and spoon the juices over.",
+      "checklist": [
+        "Middle is 60-65 °C",
+        "Uncut meat kept whole and wrapped",
+        "Note what worked for next time"
+      ]
+    }
+  }
+}

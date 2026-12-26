@@ -1,0 +1,71 @@
+{
+  "id": "duck",
+  "group": "Poultry",
+  "name": "Whole duck",
+  "summary": "Render the fat, then crisp the skin.",
+  "meat_kind": "chicken",
+  "default_weight_kg": 2.0,
+  "pit": {
+    "target": 165,
+    "min": 150,
+    "max": 180,
+    "tolerance": 8
+  },
+  "milestones": {
+    "stall": null,
+    "wrap": null,
+    "probe_tender_from": null,
+    "done": [
+      75,
+      82
+    ],
+    "pull_max": 90
+  },
+  "stages": [
+    {
+      "id": "render",
+      "type": "cook",
+      "name": "Render",
+      "until": {
+        "meat": 64
+      },
+      "do": "Skin pricked, breast up, over a drip tray: it drips a lot of fat.",
+      "why": "Slow heat melts the fat under the skin."
+    },
+    {
+      "id": "crisp",
+      "type": "hot",
+      "name": "Crisp the skin",
+      "pit": 210,
+      "tolerance": 15,
+      "until": {
+        "minutes": 12
+      },
+      "do": "Empty the drip tray first, or the fat can flare.",
+      "why": "Dry heat crisps the skin."
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Done check",
+      "do": "75 °C or more in the thickest part of the thigh.",
+      "next": "It's done, rest it"
+    }
+  ],
+  "rest_min": [
+    10,
+    20
+  ],
+  "max_hold_min": 30,
+  "hours_per_kg": [
+    0.8,
+    1.0,
+    1.25
+  ],
+  "base_hours": 0.3,
+  "fuel": {
+    "kg": 3.0,
+    "guidance": ""
+  },
+  "notes": "Food safety: NSW Food Authority and Food Safety Information Council (Australia), linked in the app. Times, pit temperatures and fuel are starting estimates; your own notes beat them."
+}
