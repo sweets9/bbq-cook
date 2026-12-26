@@ -419,7 +419,7 @@ def create_app(data_dir: Optional[str] = None, tick_s: float = 1.0) -> FastAPI:
 
     @app.get("/api/photos/{cid}/{name}")
     async def get_photo(cid: int, name: str, request: Request):
-        if not re.fullmatch(r"[0-9]+\.(jpg|png|webp)", name):
+        if not re.fullmatch(r"[0-9]{1,20}\.(jpg|png|webp)", name):
             raise HTTPException(404)
         p = mgr(request).data_dir / "photos" / str(cid) / name
         if not p.exists():
