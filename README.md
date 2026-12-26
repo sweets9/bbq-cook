@@ -36,7 +36,7 @@ Live probe graphs, step-by-step cooks, vent advice and alerts on your phone.
 
 You need Home Assistant OS on a 64-bit Intel or AMD machine. Raspberry Pi and Home Assistant Green aren't supported yet.
 
-1. Press **Add to Home Assistant** above. Or go to Settings → Apps → App store → ⋮ → Repositories and add `https://github.com/sweets9/bbq-cook`.
+1. Press the blue **Add app repository** button above. Or go to Settings → Apps → App store → ⋮ → Repositories and add `https://github.com/sweets9/bbq-cook`.
 2. Open **BBQ Cook** in the store and press **Install**. It takes a minute or two to build.
 3. Turn on **Show in sidebar**, then press **Start**.
 4. In BBQ Cook, open **Settings**, pick your probe sensors and tick your phone for alerts.
